@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+#game-container {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: 400px 120px;
+    height: 520px;
+    max-width: 1024px;
+    margin: 20px auto;
+}
+
+#main-display {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #0f0;
+    padding: 10px;
+    background-color: #001100;
+}
+
+#dungeon-view {
+    flex: 1;
+    width: 100%;
+    border: 1px solid #0f0;
+    background-color: #000;
+}
+
+#message-log {
+    height: 100px;
+    overflow-y: auto;
+    border: 1px solid #0f0;
+    padding: 5px;
+    margin-top: 5px;
+    background-color: #000;
+    font-size: 12px;
+}
+
+#party-status {
+    grid-column: 2;
+    grid-row: 1;
+    border: 2px solid #0f0;
+    padding: 10px;
+    background-color: #001100;
+    overflow-y: auto;
+}
+
+#command-panel {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border: 2px solid #0f0;
+    padding: 10px;
+    background-color: #001100;
+}
+
+#commands {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.command-btn {
+    padding: 10px 20px;
+    background-color: #002200;
+    border: 1px solid #0f0;
+    color: #0f0;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.command-btn:hover {
+    background-color: #004400;
+    box-shadow: 0 0 10px #0f0;
+}
+
+.party-member {
+    border: 1px solid #0f0;
+    padding: 5px;
+    margin-bottom: 5px;
+    background-color: #000;
+    font-size: 11px;
+}
+
+.member-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.member-stats {
+    font-size: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.hp-bar, .mp-bar {
+    height: 10px;
+    background-color: #002200;
+    border: 1px solid #0f0;
+    position: relative;
+    margin-top: 5px;
+}
+
+.hp-fill {
+    height: 100%;
+    background-color: #0f0;
+    transition: width 0.3s;
+}
+
+.mp-fill {
+    height: 100%;
+    background-color: #00f;
+    transition: width 0.3s;
+}
+
+.message-entry {
+    margin-bottom: 5px;
+    padding: 2px;
+}
+
+.message-entry.combat {
+    color: #ff0;
+}
+
+.message-entry.important {
+    color: #f00;
+}
+
+.message-entry.system {
+    color: #888;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #001100;
+    border: 2px solid #0f0;
+    padding: 20px;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.modal-title {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #0f0;
+    border-bottom: 1px solid #0f0;
+    padding-bottom: 10px;
+}
+
+.modal-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modal-option {
+    padding: 8px;
+    margin: 5px 0;
+    background-color: #002200;
+    border: 1px solid #0f0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-option:hover {
+    background-color: #004400;
+    box-shadow: 0 0 10px #0f0;
+}
+
+.modal-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal-option.disabled:hover {
+    background-color: #002200;
+    box-shadow: none;
+}
+
+.modal-cancel {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: #220000;
+    border: 1px solid #f00;
+    color: #f00;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-cancel:hover {
+    background-color: #440000;
+    box-shadow: 0 0 10px #f00;
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizardry-like Dungeon RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="main-display">
+            <canvas id="dungeon-view"></canvas>
+            <div id="message-log"></div>
+        </div>
+        <div id="party-status">
+            <h3>パーティ</h3>
+            <div id="party-members"></div>
+        </div>
+        <div id="command-panel">
+            <div id="commands"></div>
+        </div>
+    </div>
+    
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title"></div>
+            <ul class="modal-options"></ul>
+            <button class="modal-cancel">キャンセル</button>
+        </div>
+    </div>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
